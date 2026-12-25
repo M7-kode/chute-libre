@@ -1,0 +1,15 @@
+{
+  "name": "chute-libre",
+  "version": "1.0.0",
+  "description": "Un trou noir calculé avec les équations d'Einstein, et une IA qui retrouve les lois dans ses mesures",
+  "type": "module",
+  "license": "MIT",
+  "author": "Malick Aminou",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/trou.js && node bench/loi.js",
+    "build": "node tools/build.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name chute-libre --branch main && npx wrangler deploy"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chute libre</title>
+<meta name="description" content="Tombe dans un trou noir calculé avec les équations d’Einstein. Puis regarde une IA en retrouver les lois.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img class="logo" id="logo" src="icones/logo-blanc.svg" alt="Chute libre">
+  <nav aria-label="Vues"><a href="#voir" id="nav-voir">Voir</a><a href="#trouver" id="nav-trouver">Trouver</a></nav>
+</header>
+
+<main id="vue-voir">
+  <canvas id="trou" tabindex="0" aria-label="Trou noir en rotation. Glisse pour tourner autour, pince ou utilise la molette pour t'approcher."></canvas>
+  <p id="absent" hidden>Ce navigateur n’a pas WebGL 2, nécessaire pour calculer l’image. Essaie avec une version récente de Chrome, Firefox ou Safari.</p>
+  <div class="bas">
+    <div class="infos" aria-live="off"><p><b id="i-dist"></b><span>du centre</span></p><p><b id="i-temps"></b><span id="i-temps-l">ici, pour 1 h au loin</span></p></div>
+    <p id="mot" role="status"></p>
+    <div class="actions"><button id="tomber" class="plein">Tomber dedans</button><button id="ouvrir" aria-expanded="false" aria-controls="reglages">Régler</button></div>
+    <div id="reglages" hidden>
+      <label for="spin">Rotation du trou noir <output id="o-spin"></output></label><input id="spin" type="range" min="0" max="0.998" step="0.001" value="0.9">
+      <label for="temp">Température du disque <output id="o-temp"></output></label><input id="temp" type="range" min="2500" max="14000" step="100" value="6500">
+      <fieldset><legend>Le disque</legend><div class="choix" id="c-disque"></div></fieldset>
+      <fieldset><legend>Le ciel</legend><div class="choix" id="c-ciel"></div></fieldset>
+      <p class="note">Distances et durées données pour Sagittarius A*, le trou noir du centre de notre galaxie : 4,3 millions de Soleils. Les volutes du disque sont décoratives ; la trajectoire de la lumière, les couleurs et l’éclat sont calculés.</p>
+    </div>
+  </div>
+</main>
+
+<main id="vue-trouver" hidden>
+  <section class="haut">
+    <div class="choix sets" id="sets"></div>
+    <p id="question"></p>
+    <p id="formule" aria-live="polite"></p>
+    <p id="etat" role="status"></p>
+    <div class="actions"><button id="chercher" class="plein">Chercher encore</button><button id="humains" aria-expanded="false">Voir la vraie loi</button></div>
+    <p id="loi" hidden></p>
+  </section>
+  <section class="deux">
+    <figure><h2 id="g-titre">Les mesures et la formule</h2><svg id="graphe" role="img" aria-label="Mesures et courbe de la formule trouvée"></svg><figcaption id="g-note"></figcaption></figure>
+    <div><h2>De la plus simple à la plus précise</h2><ol id="echelle"></ol><p class="note">Une formule plus longue colle toujours un peu mieux. L’IA garde celle dont chaque terme en vaut la peine.</p></div>
+  </section>
+  <section class="perso">
+    <h2>Tes propres mesures</h2>
+    <p>Une ligne par mesure. La dernière colonne est ce que tu veux expliquer. Tu peux coller depuis un tableur.</p>
+    <label for="noms">Noms des colonnes</label><input id="noms" value="x, y" autocomplete="off">
+    <label for="saisie">Mesures</label><textarea id="saisie" rows="7" spellcheck="false">1, 2.0
+2, 5.0
+3, 10.0
+4, 17.1
+5, 26.0
+6, 36.9</textarea>
+    <div class="actions"><button id="lancer" class="plein">Trouver ma formule</button></div><p id="erreur" role="alert"></p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

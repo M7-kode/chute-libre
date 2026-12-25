@@ -1,0 +1,66 @@
+@font-face{font-family:Anybody;src:url(polices/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Grec;src:url(polices/roboto-grec.woff2) format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap;unicode-range:U+221A,U+3B1-3C9}
+/* Les couleurs sont celles d'un corps chauffé : 0 K, 1 900 K, 3 000 K, 6 500 K. */
+:root{--k0:#000;--k1900:#FF8700;--k3000:#FFB96E;--k6500:#FFF9FE;--gris:#5C5759;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--k0);color:var(--k6500);font:500 17px/1.45 "Instrument Sans",Grec,system-ui,sans-serif;overflow-x:clip}
+body.clair{background:var(--k6500);color:#000;color-scheme:light}
+[hidden]{display:none!important}
+header{position:absolute;background:linear-gradient(#000a,transparent);z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px}
+.clair header{position:static;background:none}
+.logo{height:38px;display:block}
+nav{display:flex;gap:4px}
+nav a{display:grid;place-items:center;min-height:44px;padding:0 13px;color:inherit;font-weight:650;text-decoration:none;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--k1900)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:52px;padding:0 20px;border:2px solid currentColor;background:none;border-radius:0;font:750 18px/1 Anybody,Grec,sans-serif;font-stretch:88%;cursor:pointer}
+.plein{background:var(--k1900);border-color:var(--k1900);color:#000}
+:focus-visible{outline:3px solid var(--k3000);outline-offset:3px}.clair :focus-visible{outline-color:#000}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .plein{flex:1 1 190px}
+#vue-voir{position:relative;height:100dvh;min-height:520px;overflow:hidden}
+#trou{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#trou:active{cursor:grabbing}#trou:focus-visible{outline-offset:-3px}
+#absent{position:absolute;inset:30% 20px auto;font-size:19px}
+.bas{position:absolute;inset:auto 0 0;padding:70px 16px 16px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(transparent,#000b 70px,#000d);pointer-events:none;max-height:100%}
+.bas>*{pointer-events:auto}
+.infos{display:flex;gap:26px;pointer-events:none}
+.infos b{display:block;font:800 22px/1.1 Anybody,Grec,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}
+.infos span{font-size:14px}
+#mot{font-weight:600;min-height:1.45em;max-width:40em;pointer-events:none}
+#reglages{display:flex;flex-direction:column;gap:8px;padding-top:4px;overflow:auto;max-height:46dvh}
+label,legend{font-weight:650;display:flex;justify-content:space-between;gap:12px;padding:0}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--k1900);margin:0}
+fieldset{border:0;padding:0;margin-top:4px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.choix button{min-height:44px;padding:0 14px;font:600 16px/1 "Instrument Sans",Grec,sans-serif;border-width:1.5px}
+.choix button[aria-pressed=true]{background:var(--k6500);color:#000;border-color:var(--k6500)}
+.clair .choix button[aria-pressed=true]{background:#000;color:var(--k6500);border-color:#000}
+.note{font-size:14px;line-height:1.45;margin-top:8px}
+#vue-trouver section{padding:10px 16px 34px;max-width:1180px;margin:auto}
+#question{margin:24px 0 6px;font-size:18px;max-width:34em}
+#formule{font:800 clamp(38px,10.5vw,96px)/1.05 Anybody,Grec,sans-serif;font-stretch:72%;letter-spacing:-.01em;margin:4px 0 14px;overflow-wrap:anywhere;min-height:1.05em}
+#formule sup{font-size:.55em;line-height:0;vertical-align:.72em;margin-left:.06em}
+#formule.court{font-stretch:96%}#formule.long{font-size:clamp(28px,6.4vw,60px)}
+#etat{font-variant-numeric:tabular-nums;margin-bottom:16px}
+#loi{margin-top:16px;padding:14px 16px;background:var(--k3000);max-width:44em}
+.deux{display:grid;gap:34px}
+h2{font:800 23px/1.12 Anybody,Grec,sans-serif;font-stretch:88%;margin-bottom:10px}
+figure svg{width:100%;height:300px;display:block;overflow:visible;font:500 13px "Instrument Sans",Grec,sans-serif;fill:#000}
+figcaption{font-size:14px;margin-top:8px}
+#echelle{list-style:none;padding:0}
+#echelle li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:1.5px solid #000;font-size:17px}
+#echelle li>span:first-child{overflow-wrap:anywhere;font-weight:600}
+#echelle sup{font-size:.7em;line-height:0}
+#echelle em{font-style:normal;font-variant-numeric:tabular-nums}
+#echelle i{grid-column:1/-1;height:7px;background:#000;display:block;justify-self:start;min-width:2px}
+#echelle .choisie i{background:var(--k1900)}
+#echelle .choisie>span:first-child:after{content:" retenue";font-weight:500;font-size:14px}
+.perso{display:flex;flex-direction:column;gap:10px;background:#000;color:var(--k6500);max-width:none!important;padding:30px max(16px,calc((100vw - 1148px)/2)) 40px!important}
+.perso input,.perso textarea{width:100%;background:none;border:2px solid var(--k6500);border-radius:0;padding:12px;font-size:17px}
+.perso p{max-width:44em}#erreur{color:var(--k3000);font-weight:650;min-height:1.45em}
+@media(min-width:820px){.deux{grid-template-columns:1.25fr 1fr;gap:56px}.bas{padding:90px 28px 26px;max-width:none}.actions .plein{flex:0 0 240px}#reglages{max-width:460px}header{padding:20px 28px}.logo{height:50px}#vue-trouver section{padding-inline:28px}figure svg{height:380px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
